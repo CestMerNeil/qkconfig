@@ -1,0 +1,20 @@
+.build/
+.swiftpm/
+.qk-recovery/
+.DS_Store
+/artifacts/
+/QK Config.app/
+/ENGINEERING-LEAD.md
+*.app/
+*.dmg
+*.dmg.sha256
+/.audit/
+/.agents/
+/REV/
+/rev/
+/reverse-engineering/
+*.bin
+*.hex
+*.sqlite*
+*.pcap*
+*.log

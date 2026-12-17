@@ -1,0 +1,38 @@
+name: Offline verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Run offline checks
+        run: ./scripts/check-offline.sh
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - name: Build and verify DMG
+        run: ./scripts/build-dmg.sh
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: QK65-Config-DMG
+          path: |
+            QK65-Config-*.dmg
+            QK65-Config-*.dmg.sha256
+          if-no-files-found: error
